@@ -1,23 +1,34 @@
-"""One-Line Language Roast: TypeScript.
+"""One-Line Language Roast — v2 entry.
 
-Writes a single roast line (<=160 chars) to $MAKEFUN_OUTPUT_DIR/entry.txt.
-Python standard library only.
+Roasts JavaScript with its own type-coercion quirks: [] + [] is an
+empty string, [] + {} is '[object Object]', and typeof null is
+'object'. The punchline lands on the last few words: the language
+itself failed the type quiz it keeps giving everyone else.
+
+Joke mechanism: the three examples are all real, instantly
+recognisable to anyone who has written JavaScript — empty-array
+addition collapsing to a string, object addition collapsing to the
+infamous '[object Object]', and the forty-year-old typeof null bug
+the spec can never fix. Stacking three of them in one breath makes
+the roast feel like evidence, not opinion, and the payoff reframes
+the language as the student that flunked its own exam. The jab
+lands on the language, never on the people who write it.
 """
 
 import os
 
 LINE = (
-    "TypeScript built a type system to catch your bugs, then quietly handed "
-    "you `any` \u2014 a trapdoor labelled 'trust me' that every codebase falls "
-    "through by Friday."
+    "In JavaScript, [] + [] is '', [] + {} is '[object Object]', "
+    "and typeof null is 'object' — the language failed its own "
+    "type quiz."
 )
 
 
-def main() -> None:
+def main():
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+        f.write(LINE)
 
 
 if __name__ == "__main__":
